@@ -115,6 +115,11 @@ Only stores geometry data.
 ```c
 struct SCG
 {
+    char signature[4]; // "SCPG"
+    int version; // 1, at time of writing
+    int nodeCount;
+    int nodeCountCopy; // Should be identical to nodeCount
+    KA nodes[nodeCount]; // Keyed archives should be version 1
 };
 ```
 
@@ -124,5 +129,12 @@ Stores scene data but can also store geometry data and is usually paired with a 
 ```c
 struct SC2
 {
+    char signature[4]; // "SFV2"
+    int version;
+    int nodeCount;
+    KA versionTags;
+    int descriptorLength;
+    char descriptorBytes[length];
+    KA nodes[nodeCount]; // Should be version 2 KA
 };
 ```
